@@ -29,10 +29,12 @@ class _ResultScreenState extends State<ResultScreen>
   late Animation<double> _fade;
   late Animation<double> _scale;
   late Animation<double> _slide;
+  late AudioPlayer _resultPlayer;
 
   @override
   void initState() {
     super.initState();
+    _resultPlayer = AudioPlayer();
     _ctrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 700));
     _fade  = CurvedAnimation(parent: _ctrl, curve: const Interval(0, 0.6, curve: Curves.easeOut));
@@ -41,20 +43,24 @@ class _ResultScreenState extends State<ResultScreen>
     _slide = Tween<double>(begin: 40, end: 0).animate(
         CurvedAnimation(parent: _ctrl, curve: const Interval(0.2, 1.0, curve: Curves.easeOut)));
     _ctrl.forward();
-    _playResultSound();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _playResultSound());
   }
 
   Future<void> _playResultSound() async {
+    await Future.delayed(const Duration(milliseconds: 800));
+    if (!mounted) return;
     try {
-      final player = AudioPlayer();
-      await player.play(AssetSource(
+      await _resultPlayer.play(AssetSource(
           _passed ? 'sounds/victory.mp3' : 'sounds/defeat.mp3'));
-      player.onPlayerComplete.listen((_) => player.dispose());
     } catch (_) {}
   }
 
   @override
-  void dispose() { _ctrl.dispose(); super.dispose(); }
+  void dispose() {
+    _resultPlayer.dispose();
+    _ctrl.dispose();
+    super.dispose();
+  }
 
   double get _accuracy =>
       widget.total == 0 ? 0 : widget.correct / widget.total * 100;

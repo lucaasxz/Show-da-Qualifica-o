@@ -207,50 +207,51 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           animation: _entranceCtrl,
           builder: (context, child) => Opacity(opacity: _fade.value, child: child),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               AnimatedBuilder(
                 animation: _entranceCtrl,
                 builder: (context, child) => Transform.translate(
                   offset: Offset(0, _slideTop.value), child: child!),
                 child: _buildHeader(),
               ),
-              const SizedBox(height: 24),
+              const Spacer(),
               AnimatedBuilder(
                 animation: _entranceCtrl,
                 builder: (context, child) => Transform.translate(
                   offset: Offset(0, _slideTop.value * 0.5), child: child!),
                 child: _buildExamGrid(),
               ),
-              const Spacer(flex: 2),
+              const Spacer(),
               AnimatedBuilder(
                 animation: _entranceCtrl,
                 builder: (context, child) => Transform.translate(
                   offset: Offset(0, _slideBottom.value), child: child!),
                 child: _buildLevelCard(),
               ),
-              const Spacer(flex: 1),
+              const Spacer(),
               AnimatedBuilder(
                 animation: _entranceCtrl,
                 builder: (context, child) => Transform.translate(
                   offset: Offset(0, _slideBottom.value), child: child!),
                 child: _buildAchievements(),
               ),
-              const Spacer(flex: 1),
+              const Spacer(),
               AnimatedBuilder(
                 animation: _entranceCtrl,
                 builder: (context, child) => Transform.translate(
                   offset: Offset(0, _slideBottom.value), child: child!),
                 child: _buildStatsBar(),
               ),
-              const Spacer(flex: 1),
+              const Spacer(),
               AnimatedBuilder(
                 animation: _entranceCtrl,
                 builder: (context, child) => Transform.translate(
                   offset: Offset(0, _slideBottom.value), child: child!),
                 child: _buildBottomActions(context),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
             ],
           ),
         ),
@@ -266,8 +267,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       child: Row(
         children: [
           SizedBox(
-            height: 64,
-            width: 64,
+            height: 50,
+            width: 50,
             child: Image.asset('assets/images/logo.png', fit: BoxFit.contain),
           ),
           const SizedBox(width: 16),
@@ -322,19 +323,19 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               letterSpacing: 2.5,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(child: _buildExamCard(0)),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
               Expanded(child: _buildExamCard(1)),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(child: _buildExamCard(2)),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
               Expanded(child: _buildExamCard(3)),
             ],
           ),
@@ -354,7 +355,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           : () => _showLockedSheet(context, index),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14),
           color: unlocked
@@ -388,9 +389,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           ? const Color(0xFFC8870A)
                           : const Color(0xFF3A3A3A))
                       : const Color(0xFF252525),
-                  size: 26,
+                  size: 22,
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 6),
                 Text(
                   exam['name'] as String,
                   style: TextStyle(
@@ -568,7 +569,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14),
           color: const Color(0xFF111111),
@@ -653,21 +654,22 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               letterSpacing: 2.5,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
           Wrap(
-            alignment: WrapAlignment.spaceAround,
-            spacing: 6,
-            runSpacing: 12,
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 0,
+            runSpacing: 8,
             children: _achievements.map((a) {
               final unlocked = a['unlocked'] as bool;
               final color    = a['color'] as Color;
+              final itemWidth = (MediaQuery.of(context).size.width - 40) / 6;
               return SizedBox(
-                width: 56,
+                width: itemWidth,
                 child: Column(
                   children: [
                     Container(
-                      width: 46,
-                      height: 46,
+                      width: 34,
+                      height: 34,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: unlocked
@@ -683,21 +685,21 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                       child: Icon(
                         a['icon'] as IconData,
                         color: unlocked ? color : const Color(0xFF2A2A2A),
-                        size: 20,
+                        size: 16,
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    const SizedBox(height: 3),
                     Text(
                       a['label'] as String,
                       textAlign: TextAlign.center,
-                      maxLines: 2,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: unlocked
                             ? const Color(0xFF777777)
                             : const Color(0xFF2E2E2E),
-                        fontSize: 9,
+                        fontSize: 8,
                         fontWeight: FontWeight.w600,
-                        height: 1.3,
                       ),
                     ),
                   ],
@@ -716,7 +718,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           color: const Color(0xFF111111),
@@ -830,7 +832,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       },
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 18),
+        padding: const EdgeInsets.symmetric(vertical: 15),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14),
           gradient: const LinearGradient(
@@ -870,7 +872,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 13),
+        padding: const EdgeInsets.symmetric(vertical: 11),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           color: const Color(0xFF111111),

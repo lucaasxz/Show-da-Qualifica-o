@@ -364,21 +364,21 @@ class _QuizScreenState extends State<QuizScreen>
                         child: Transform.translate(
                             offset: Offset(0, _slide.value), child: child),
                       ),
-                      child: SingleChildScrollView(
+                      child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _buildQuestionCard(),
-                            const SizedBox(height: 12),
+                            Expanded(child: _buildQuestionCard()),
+                            const SizedBox(height: 10),
                             _buildOption(0),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 7),
                             _buildOption(1),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 7),
                             _buildOption(2),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 7),
                             _buildOption(3),
-                            const SizedBox(height: 28),
+                            const SizedBox(height: 14),
                           ],
                         ),
                       ),
@@ -700,7 +700,7 @@ class _QuizScreenState extends State<QuizScreen>
   Widget _buildQuestionCard() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         color: const Color(0xFF0D0D0D),
@@ -718,6 +718,7 @@ class _QuizScreenState extends State<QuizScreen>
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Row(
             children: [
@@ -741,15 +742,19 @@ class _QuizScreenState extends State<QuizScreen>
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          Text(
-            _cur.source.text,
-            style: const TextStyle(
-              color: Color(0xFFEAEAEA),
-              fontSize: 14,
-              height: 1.70,
-              fontWeight: FontWeight.w500,
-              letterSpacing: 0.1,
+          const SizedBox(height: 12),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Text(
+                _cur.source.text,
+                style: const TextStyle(
+                  color: Color(0xFFEAEAEA),
+                  fontSize: 14,
+                  height: 1.65,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 0.1,
+                ),
+              ),
             ),
           ),
         ],
@@ -816,7 +821,7 @@ class _QuizScreenState extends State<QuizScreen>
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 230),
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(13),
           color: bgColor,
